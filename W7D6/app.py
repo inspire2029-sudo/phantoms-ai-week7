@@ -63,7 +63,7 @@ def _load_index() -> None:
 def _retrieve(question: str, top_k: int) -> list[dict[str, Any]]:
     if embedder is None or collection is None:
         _load_index()
-    vector = next(embedder.query_embed(question)).tolist()
+    vector = next(embedder.embed([question])).tolist()
     result = collection.query(
         query_embeddings=[vector],
         n_results=min(top_k, collection.count()),
