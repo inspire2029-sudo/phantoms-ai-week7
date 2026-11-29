@@ -47,12 +47,17 @@ flowchart TD
    OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen2.5:3b
    uvicorn app:app --host 0.0.0.0 --port 8000
    ```
-4. شغّل n8n على Fedora باستخدام Podman، استورد `n8n_workflow.json` وفعّل الـ Workflow، وبعدها شغّل التقييم:
+4. شغّل n8n على Fedora باستخدام Podman، وبعدها استوردي `n8n_workflow.json` وفعّلي الـ Workflow:
+   ```bash
+   podman volume create n8n_data
+   podman run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
+   ```
+   افتحي `http://localhost:5678`. عنوان `host.containers.internal` في الـ Workflow بيوصل حاوية n8n بالـ API على جهاز Fedora. لو بتستخدمي Docker بدل Podman غيّريه إلى `host.docker.internal`.
+
+   بعد تفعيل الـ Workflow، افتحي Terminal تانية وشغّلي التقييم:
    ```bash
    python evaluate.py
    ```
-
-> ملاحظة: أمر بناء الفهرس في الخطوة الثانية يحتاج تنفيذه بعد تنزيل الصفحات. السكربت `index_kb.py` بيعيد بناء Chroma من الملفات المحلية.
 
 ## الـ API
 
