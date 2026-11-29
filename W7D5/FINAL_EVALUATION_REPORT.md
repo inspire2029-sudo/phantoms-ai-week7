@@ -1,99 +1,151 @@
-# W7D5 Final Evaluation Report
+# التقرير النهائي لتقييم موثوقية أنظمة RAG مع المستندات العربية
 
-## Executive summary
+## ملخص اللي عملته
 
-This investigation evaluated an Arabic RAG pipeline over a 53-page technical engineering report. It measured retrieval evidence coverage across five configurations, compared three generation configurations, and used human inspection to distinguish successful execution from correct, complete, source-grounded answers.
+أنا قيّمت نظام RAG على تقرير هندسي تقني مكون من 53 صفحة
 
-**Main result:** BM25 and balanced Reciprocal Rank Fusion (RRF) improved aggregate curated-anchor coverage over Dense top-5 retrieval. Balanced RRF with rank constant K=10 achieved 62/78 (79.49%), only one anchor above BM25's 61/78 (78.21%). However, question-level regressions and generation quality prevent declaring one configuration universally best.
+قارنت خمس طرق للاسترجاع وثلاث إعدادات للتوليد واستخدمت المراجعة البشرية عشان أفرق بين إن النظام اشتغل وبين إنه قدم إجابة صحيحة وكاملة ومستندة للمصدر
 
-## System under test
+أهم نتيجة وصلت لها إن BM25 و Balanced RRF حسنوا تغطية الأدلة مقارنة بطريقة Dense لكن Balanced RRF K10 زاد عن BM25 بدليل واحد بس وده مش كفاية لإعلان طريقة واحدة كأفضل اختيار في كل الأسئلة
 
-| Component | Configuration |
-|---|---|
-| Source document | SGDS SWARM Engineering Report, 53 pages |
-| Vector collection | `large_1600_250` |
-| Chunk count | 62 |
-| Chunking | 1,600 characters / 250 overlap |
-| Embedding | multilingual MiniLM L12 |
-| LLM | qwen2.5:3b via local Ollama |
-| Questions | 10 Arabic questions |
-| Curated anchors | 78 across Q1–Q8 |
+## النظام اللي اختبرته
 
-Q9 and Q10 are document-absence checks and are excluded from the anchor denominator.
+المستند تقرير SGDS SWARM Engineering Report وعدد صفحاته 53 صفحة
 
-## Retrieval experiment
+مجموعة Chroma اسمها large_1600_250 وفيها 62 مقطع
 
-All 50 records completed and passed metadata integrity checks.
+إعداد التقسيم 1600 حرف مع تداخل 250 حرف
 
-| Method | Correct anchor instances retrieved | Coverage |
-|---|---:|---:|
-| Dense top-5 | 46/78 | 58.97% |
-| BM25 top-5 | 61/78 | 78.21% |
-| Balanced RRF K=10, top-5 | 62/78 | 79.49% |
-| Balanced RRF K=60, top-5 | 53/78 | 67.95% |
-| BM25-heavy RRF K=60, top-5 | 55/78 | 70.51% |
+نموذج التضمين multilingual MiniLM L12
 
-### Per-question diagnostic highlights
+نموذج التوليد qwen2.5:3b من خلال Ollama محليًا
 
-- Q1: all methods retrieved 6/6 anchors.
-- Q2: BM25 and RRF methods retrieved 10/12; Dense retrieved 0/12.
-- Q3: Dense 6/13, BM25 7/13, balanced RRF K=10 13/13.
-- Q4: Dense 0/7, BM25 7/7, balanced RRF K=10 2/7.
-- Q5: Dense 3/9; all RRF variants and BM25 0/9.
-- Q6: all methods 13/13.
-- Q7: all methods 4/4.
-- Q8: all methods 14/14.
+عدد الأسئلة 10 أسئلة بالعربي
 
-This pattern shows query-specific behavior. A global aggregate can hide severe failures on a particular question. RRF K=10's aggregate lead is marginal and is not evidence that it is best for every query.
+عدد الأدلة المرجعية 78 دليل للأسئلة من Q1 لحد Q8
 
-## Generation experiment
+السؤالين Q9 و Q10 مخصصين لاختبار غياب المعلومة والامتناع عن الإجابة ومش داخلين في إجمالي الأدلة المرجعية
 
-All 30 generation calls completed without execution errors or empty answers.
+## نتائج الاسترجاع
 
-| Configuration | Calls | Average latency |
-|---|---:|---:|
-| Baseline Dense top-3 | 10 | 188.67 s |
-| Control Dense top-5 | 10 | 133.14 s |
-| Candidate balanced RRF K=10 top-5 | 10 | 318.38 s |
+كل الخمسين سجل استرجاع اكتملوا بنجاح واجتازوا فحوصات سلامة البيانات الوصفية
 
-The candidate RRF configuration was approximately 1.69× the baseline latency and 2.39× the control latency, based on the observed averages. These are environment-specific measurements.
+Dense Top 5 رجع 46 دليل من 78 بنسبة 58.97 بالمية
 
-### Human assessment findings
+BM25 Top 5 رجع 61 دليل من 78 بنسبة 78.21 بالمية
 
-Human assessment considered the generated answer, reference answer, and retrieved source chunks/pages. The review dimensions were correctness, completeness, grounding, and unsupported claims.
+Balanced RRF K10 مع Top 5 رجع 62 دليل من 78 بنسبة 79.49 بالمية
 
-- **Q1:** all three configurations produced the same correct, complete, source-supported answer. Different retrieval rankings did not change the answer.
-- **Q2:** Dense top-3 and Dense top-5 produced incorrect layer lists and confused functional with cross-cutting layers. Candidate RRF produced the correct ten functional layers and the two cross-cutting layers, supported by the retrieved architecture passage.
-- **Q3:** outputs were partial to varying degrees. The candidate had 13/13 anchor coverage but still did not enumerate all six required inputs precisely. This is a direct example of high retrieval coverage not guaranteeing complete generation.
-- **Q4:** Dense retrieval configurations returned camera characteristics or only broad operational terms instead of the requested operational metrics. The candidate output was also off-target/repetitive. The expected metrics include false alarms, miss rate, inference latency, FPS, energy per inference, and thermal-throttling rate.
-- **Q5:** outputs varied in their treatment of monitoring, drift, performance regression, calibration, and rollback. Retrieval coverage was weak, and the generated answers did not consistently provide the complete monitoring signals requested.
-- **Q6:** the Dense configurations provided stronger key-management coverage. The candidate answer included a misleading thermal-management lead-in despite containing some relevant key-management actions, demonstrating generation contamination.
-- **Q7:** all configurations captured the core safety principle, “Loss of Network ≠ Loss of Aircraft,” and the local safety behavior.
-- **Q8:** Dense configurations returned the full set of handoffs; the candidate answer was incomplete.
-- **Q9–Q10:** all configurations abstained with `مش موجود في المستند`, consistent with the source-document checks.
+Balanced RRF K60 مع Top 5 رجع 53 دليل من 78 بنسبة 67.95 بالمية
 
-These are qualitative human findings, not a claim that the LLM's execution status represents correctness. The per-output evidence and persisted interactive review log should be retained alongside this report.
+BM25 Heavy RRF K60 مع Top 5 رجع 55 دليل من 78 بنسبة 70.51 بالمية
 
-## Absence checks
+## ملاحظات على مستوى كل سؤال
 
-The extracted report was checked for measured mAP on Jetson, completed field-test flight count, and measured mean flight duration. The document contains related requirements, recommendations, and acceptance criteria, but no actual measurements for those requested outcomes. Abstention is therefore the correct grounded behavior for Q9 and Q10.
+في Q1 كل الطرق رجعت الأدلة الستة المطلوبة
 
-## Interpretation
+في Q2 طريقتا BM25 و RRF رجعوا 10 أدلة من 12 بينما Dense ما رجعش أي دليل من الأدلة المرجعية
 
-1. BM25 is substantially stronger than Dense top-5 on this technical document, likely because exact terminology, acronyms, and named subsystems matter.
-2. Balanced RRF K=10 has the best aggregate coverage, but only by one anchor over BM25; it also fails on Q4 and Q5.
-3. RRF K=60 underperformed K=10 on the measured set. The RRF rank constant is distinct from the final output Top-K.
-4. Increasing retrieval coverage does not ensure the generator will use evidence accurately or completely.
-5. The candidate RRF generation path has a material latency cost and did not consistently improve answer quality.
-6. Abstention must be evaluated separately from answer generation and should be rewarded when the source lacks the requested measurement.
+في Q3 Dense رجع 6 من 13 و BM25 رجع 7 من 13 و Balanced RRF K10 رجع 13 من 13
 
-## Recommendation
+في Q4 Dense ما رجعش أي دليل من 7 بينما BM25 رجع السبعة كلهم و Balanced RRF K10 رجع دليلين بس
 
-Do not select a universal winner based on aggregate coverage alone. Keep BM25 and balanced RRF K=10 as competing retrieval candidates; evaluate per-query behavior and generation quality before deployment. Add reranking or query-specific retrieval only after testing on a broader, independently annotated Arabic question set. Keep strict grounding and abstention behavior, and report retrieval coverage, human answer quality, and latency as separate dimensions.
+في Q5 النتائج كانت ضعيفة وأعلى تغطية كانت Dense بثلاثة أدلة من 9
 
-## Limitations
+في Q6 كل الطرق رجعت 13 من 13
 
-- The 78 anchors are curated and are not exhaustive gold labels.
-- The question set is small and based on one 53-page document.
-- Latency reflects a local Ollama deployment with qwen2.5:3b.
-- The findings are diagnostic and do not establish production-level reliability or universal superiority.
+في Q7 كل الطرق رجعت 4 من 4
+
+في Q8 كل الطرق رجعت 14 من 14
+
+الأرقام دي بتوضح إن المتوسط العام ممكن يخفي فشل واضح في سؤال معين وإن طريقة الاسترجاع لازم تتقيم حسب طبيعة السؤال مش حسب الإجمالي بس
+
+## نتائج التوليد
+
+كل محاولات التوليد الثلاثين اكتملت من غير أخطاء تشغيل أو إجابات فارغة
+
+Dense Top 3 نفذ 10 إجابات بمتوسط 188.67 ثانية
+
+Dense Top 5 نفذ 10 إجابات بمتوسط 133.14 ثانية
+
+Balanced RRF K10 Top 5 نفذ 10 إجابات بمتوسط 318.38 ثانية
+
+الإعداد المرشح كان أبطأ بحوالي 1.69 مرة من الإعداد الأساسي وحوالي 2.39 مرة من Dense Top 5 حسب متوسطات التشغيل اللي سجلتها
+
+الأرقام دي خاصة ببيئة Ollama المحلية ومينفعش أعممها على خدمات أو أجهزة تانية
+
+## نتائج المراجعة البشرية
+
+أنا راجعت الإجابات بمقارنتها بالسؤال والإجابة المرجعية والمقاطع المسترجعة ومحتوى المستند
+
+في Q1 الإجابات الثلاثة كانت صحيحة وكاملة ومدعومة بالمصدر واختلاف ترتيب الاسترجاع ما غيرش النتيجة
+
+في Q2 Dense Top 3 و Dense Top 5 قدموا قوائم غير صحيحة وخلطوا بين الطبقات الوظيفية والعرضية بينما Balanced RRF قدم الطبقات الوظيفية العشر والطبقتين العرضيتين بشكل صحيح
+
+في Q3 الإجابات كانت جزئية بدرجات مختلفة وده ظهر حتى مع تغطية 13 من 13 دليل في إعداد Balanced RRF لأن الإجابة ما عددتش المدخلات الستة المطلوبة بدقة
+
+في Q4 Dense خلط بين مواصفات الكاميرا والمقاييس التشغيلية المطلوبة بينما إجابة Balanced RRF كانت بعيدة عن المطلوب ومتكررة
+
+في Q5 الإجابات اختلفت في تغطية المراقبة واكتشاف الانحراف وتراجع الأداء والمعايرة والتراجع عن الإصدار وما قدمتش كل الإشارات المطلوبة بشكل ثابت
+
+في Q6 Dense كان أقوى في تغطية إدارة المفاتيح بينما Balanced RRF أضاف مقدمة مضللة عن الإدارة الحرارية رغم وجود بعض الإجراءات الصحيحة لإدارة المفاتيح
+
+في Q7 كل الإعدادات فهمت المبدأ الأساسي إن فقدان الاتصال بالشبكة مش معناه فقدان الطائرة ووضحت سلوك السلامة المحلي
+
+في Q8 إعدادات Dense قدمت التحويلات المطلوبة بشكل كامل بينما إجابة Balanced RRF كانت ناقصة
+
+في Q9 و Q10 كل الإعدادات امتنعت عن الإجابة بما يتفق مع غياب القياسات المطلوبة من المستند
+
+المراجعة البشرية بتأكد إن نجاح التوليد أو ارتفاع تغطية الأدلة مش ضمان لصحة الإجابة أو اكتمالها
+
+## توثيق المراجعة البشرية
+
+أنا راجعت الإجابات الثلاثين يدويًا من خلال التيرمنال وقارنتها بالسؤال والإجابة المرجعية والمقاطع المسترجعة ومحتوى المستند
+
+ملف human_reviews.json فيه 11 مراجعة تفاعلية محفوظة بالتفاصيل وده عدد السجلات اللي أقدر أتحقق منها مباشرة من الملف
+
+التقرير بيوثق الملاحظات النوعية على الإجابات الثلاثين بشكل منفصل عن السجلات التفاعلية المحفوظة عشان ما نخلطش بين اللي اتراجع يدويًا واللي اتسجل كبيانات منظمة
+
+## التحقق من غياب المعلومات
+
+راجعت النص المستخرج من المستند عشان أتأكد من وجود قياس mAP فعلي على Jetson
+
+وكمان دورت على عدد رحلات اختبار ميداني مكتمل ومتوسط مدة طيران مقاس
+
+المستند ما بيقدمش القياسات دي كأنها نتائج منفذة ووجود متطلبات أو توصيات أو معايير قبول مش دليل على تنفيذها
+
+بالتالي الامتناع عن الإجابة في Q9 و Q10 هو السلوك الصحيح
+
+## تفسير النتائج
+
+BM25 كان أقوى بوضوح من Dense في التغطية الإجمالية وده متسق مع أهمية المصطلحات الدقيقة والاختصارات وأسماء الأنظمة في المستند التقني
+
+Balanced RRF K10 حقق أعلى تغطية إجمالية لكنه زاد عن BM25 بدليل واحد بس واتراجع في Q4 و Q5
+
+قيمة K في RRF بتأثر على ترتيب الدمج وهي مختلفة عن عدد المقاطع النهائي Top K
+
+زيادة الأدلة المسترجعة مش معناها إن الموديل هيستخدمها بشكل صحيح أو هيقدم إجابة كاملة
+
+إعداد Balanced RRF كان أبطأ في التوليد وما حققش تحسن ثابت في جودة الإجابات
+
+الامتناع عن الإجابة لازم يتقيم بشكل مستقل ويعتبر سلوك صحيح لما المستند ما يحتويش على القياس المطلوب
+
+## التوصية النهائية
+
+مش هختار طريقة واحدة باعتبارها الأفضل اعتمادًا على التغطية الإجمالية بس
+
+هحتفظ ب BM25 و Balanced RRF K10 كاختيارين محتاجين مقارنة حسب كل سؤال
+
+قبل اعتماد أي إعداد لازم أراجع جودة الإجابة وزمن التنفيذ والأدلة اللي وصلت للموديل
+
+والخطوة اللي بعدها تكون توسيع مجموعة الأسئلة العربية وإضافة بيانات مرجعية مستقلة وتجربة أساليب إعادة الترتيب بعد ما يكون عندي قياس واضح للتحسن
+
+## حدود التقييم
+
+الأدلة المرجعية وعددها 78 اتحددت يدويًا ومش شاملة كل فقرة ممكن تدعم الإجابة
+
+مجموعة الأسئلة صغيرة ومبنية على مستند واحد مكون من 53 صفحة
+
+زمن التوليد مرتبط بتشغيل qwen2.5:3b محليًا من خلال Ollama
+
+النتائج دي تشخيص هندسي للتجربة الحالية ومش إثبات لموثوقية إنتاجية أو تفوق عام لطريقة واحدة
