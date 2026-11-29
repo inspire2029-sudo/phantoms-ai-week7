@@ -30,6 +30,7 @@ class DeliveryContractTests(unittest.TestCase):
             "Route Decision",
             "Reply with Answer",
             "Log Human Escalation",
+            "Escalation Log Failure",
             "Safe Failure Reply",
         }.issubset(names))
         self.assertIn("Ask RAG API", workflow["connections"])
