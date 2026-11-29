@@ -195,7 +195,7 @@
         790,
         520
       ],
-      "onError": "continueRegularOutput"
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -212,6 +212,23 @@
       "position": [
         1080,
         420
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'service_and_logging_failed', message: 'حصل عطل مؤقت وتعذر تسجيل التذكرة للتحويل. من فضلك حاول تاني أو تواصل مباشرة مع فريق الدعم.' } }}",
+        "options": {
+          "responseCode": 503
+        }
+      },
+      "id": "abbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "name": "Service Failure Logging Failed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        620
       ]
     }
   ],
@@ -293,6 +310,13 @@
         [
           {
             "node": "Safe Failure Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Service Failure Logging Failed",
             "type": "main",
             "index": 0
           }
