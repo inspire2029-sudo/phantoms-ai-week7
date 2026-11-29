@@ -107,13 +107,13 @@ flowchart TD
 |---|---:|---:|
 | Decision accuracy | Pending execution | Pending execution |
 | Answerable recall | Pending execution | Pending execution |
-| Correct abstention rate | Pending execution | Pending execution |
+| Correct abstention rate | Pending execution | Pending execution |\n| False answer rate | Pending execution | Pending execution |
 | Mean answer term coverage | Pending execution | Pending execution |
 | Mean latency | Pending execution | Pending execution |
 
-لا يوجد رقم تجريبي معتمد قبل تشغيل السكربت على البيئة الفعلية.
+مقياس Answer term coverage مجرد تطابق كلمات مرجعية، مش حكم دلالي كامل على صحة الإجابة. لا يوجد رقم تجريبي معتمد قبل تشغيل السكربت على البيئة الفعلية.
 
-## حدود النظام
+## فيديو العرض (3–5 دقائق)\n\nجهزت سيناريو العرض في [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md). الفيديو النهائي ورابطه بيتضافوا بعد تسجيل التشغيل الحقيقي؛ مفيش فيديو متسجل أو رابط مرفق حاليًا.\n\n## حدود النظام
 
 - الـ Knowledge Base بتغطي صفحات Docker المختارة فقط، مش كل توثيق Docker.
 - أسئلة الأعطال محتاجة تفاصيل زي logs ونسخة Docker ونظام التشغيل؛ السؤال العام بيتحوّل بدل تشخيص تخميني.
