@@ -40,7 +40,7 @@ flowchart TD
 2. نزّل صفحات Knowledge Base وابنِ الفهرس:
    ```bash
    python build_kb.py
-   python build_kb.py --index
+   python index_kb.py
    ```
 3. شغّل Ollama بالنموذج المحدد، وبعدها شغّل الـ API:
    ```bash
@@ -52,7 +52,7 @@ flowchart TD
    python evaluate.py
    ```
 
-> ملاحظة: أمر بناء الفهرس في الخطوة الثانية يحتاج تنفيذه بعد تنزيل الصفحات. السكربت يدعم `--index` لإعادة بناء Chroma من الملفات المحلية.
+> ملاحظة: أمر بناء الفهرس في الخطوة الثانية يحتاج تنفيذه بعد تنزيل الصفحات. السكربت `index_kb.py` بيعيد بناء Chroma من الملفات المحلية.
 
 ## الـ API
 
