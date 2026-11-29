@@ -57,7 +57,7 @@ def _load_index() -> None:
     try:
         collection = client.get_collection(COLLECTION)
     except Exception as exc:
-        raise RuntimeError("Vector index is missing. Run: python build_kb.py --index") from exc
+        raise RuntimeError("Vector index is missing. Run: python index_kb.py") from exc
 
 
 def _retrieve(question: str, top_k: int) -> list[dict[str, Any]]:
@@ -151,7 +151,7 @@ def answer_ticket(ticket: Ticket, top_k: int = Query(default=DEFAULT_TOP_K, ge=1
                 "sources": [],
             }
         decision = _ask_model(ticket.question, eligible)
-        if not decision["answerable"] or not decision["answer"].strip():
+        if not decision["answerable"] or not decision["answer"].strip() or not decision["used_sources"]:
             return {
                 "ticket_id": ticket_id,
                 "status": "not_found",
