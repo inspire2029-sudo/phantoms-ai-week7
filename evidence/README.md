@@ -1,14 +1,16 @@
-# Evidence
+# لقطات إثبات التشغيل
 
-This directory is reserved for screenshots documenting the local W7D3 execution environment and results.
+المجلد ده مخصص للقطات التيرمنال اللي بتوضح خطوات التشغيل الفعلية والنتائج اللي ظهرت عندي
 
-Recommended evidence:
+اللقطات المفيدة تشمل
 
-1. Fedora environment, Python version, installed requirements, and Ollama model.
-2. W7D3 connecting to the existing `chroma_db/w7d2_chunking` database and reusing `large_1600_250`.
-3. A Top-3 retrieval example showing source pages and distances.
-4. A grounded answer with its retrieved context and source pages.
-5. Q9 or Q10 abstention behavior, followed by a check against the complete source PDF.
-6. The final summary showing 10 RAG questions, 3 no-RAG questions, and the generated JSON/CSV files.
+- إصدار Python والمكتبات ونموذج Ollama المستخدم
+- اتصال البرنامج بقاعدة Chroma الأصلية وظهور اسم المجموعة وعدد المقاطع
+- مثال لاسترجاع المقاطع مع أرقام الصفحات
+- مثال لإجابة ومصادرها الفعلية
+- مثال لامتناع النظام لما المعلومة مش موجودة في المستند
+- ملخص التشغيل وملفات النتائج الناتجة
 
-The JSON and CSV result files are generated locally under `W7D3/results/` and are excluded from version control by the repository ignore rules.
+مش بحط لقطات شكلية أو نتائج متوقعة على إنها إثبات تشغيل
+
+ملفات النتائج المنظمة موجودة في مجلد كل مرحلة وبتفضل منفصلة عن لقطات التيرمنال
