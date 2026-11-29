@@ -11,7 +11,7 @@ from typing import Any
 import chromadb
 import requests
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse
 from fastembed import TextEmbedding
 from pydantic import BaseModel, Field
@@ -44,7 +44,7 @@ class Escalation(BaseModel):
     ticket_id: str
     question: str
     reason: str
-    sources: list[dict[str, Any]] = []
+    sources: list[dict[str, Any]] = Field(default_factory=list)
 
 
 def _load_index() -> None:
@@ -137,10 +137,10 @@ def health() -> dict[str, str]:
 
 
 @app.post("/api/v1/answer")
-def answer_ticket(ticket: Ticket) -> dict[str, Any]:
+def answer_ticket(ticket: Ticket, top_k: int = Query(default=DEFAULT_TOP_K, ge=1, le=10)) -> dict[str, Any]:
     ticket_id = ticket.ticket_id or str(uuid.uuid4())
     try:
-        hits = _retrieve(ticket.question, DEFAULT_TOP_K)
+        hits = _retrieve(ticket.question, top_k)
         eligible = [h for h in hits if h["distance"] <= MAX_DISTANCE]
         if not eligible:
             return {
@@ -192,7 +192,3 @@ def create_escalation(item: Escalation) -> dict[str, str]:
         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
     return {"status": "escalated", "ticket_id": item.ticket_id}
 
-
-@app.exception_handler(Exception)
-async def unhandled_exception_handler(_request, exc: Exception):
-    return JSONResponse(status_code=500, content={"detail": "Unexpected service error. Escalate this ticket."})
