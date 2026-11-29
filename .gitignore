@@ -17,3 +17,9 @@ W7D4/indexes/
 W7D5/topk_experiment_results/
 W7D5/hybrid_experiment_results/
 W7D5/final_evaluation/evaluation_report.md
+W7D5/experiment_results/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
