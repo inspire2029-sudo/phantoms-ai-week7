@@ -95,16 +95,25 @@ def run() -> int:
             "total": n,
             "decision_accuracy": correct / n if n else 0,
             "answerable_recall": answered_correctly / len(answerable) if answerable else 0,
-            "correct_abstention_rate": abstained_correctly / len(unanswerable) if unanswerable else 0,
+            "correct_abstention_rate": abstained_correctly / len(unanswerable) if unanswerable else 0,\n            "false_answer_rate": sum(r["actual_status"] == "answered" for r in unanswerable) / len(unanswerable) if unanswerable else 0,
             "mean_answer_term_coverage": statistics.mean(coverage) if coverage else None,
             "mean_latency_seconds": statistics.mean(latencies) if latencies else None,
         }
 
+    improved = [r for r in rows if r["variant"] == "improved_top5"]
+    worst_candidates = [
+        r for r in improved
+        if not r["decision_correct"]
+        or (r["expected_status"] == "answered" and r["actual_status"] == "answered")
+    ]
     worst = sorted(
-        [r for r in rows if r["variant"] == "improved_top5"],
-        key=lambda r: (r["decision_correct"], r["answer_term_coverage"] if r["answer_term_coverage"] is not None else -1),
+        worst_candidates,
+        key=lambda r: (
+            r["decision_correct"],
+            r["answer_term_coverage"] if r["answer_term_coverage"] is not None else 1,
+        ),
     )[:3]
-    report = {"summary": summary, "worst_three": worst, "method": "All numeric metrics are calculated from evaluation_results.csv by this script."}
+    report = {"summary": summary, "worst_three": worst, "method": "All numeric metrics are calculated from evaluation_results.csv by this script. Answer term coverage is a lexical proxy, not semantic grading."}
     (RESULTS / "evaluation_summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("\n[SUMMARY]")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
