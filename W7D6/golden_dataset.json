@@ -1,0 +1,178 @@
+[
+  {
+    "id": "Q01",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه الفرق بين Docker image و Docker container؟",
+    "expected_terms": [
+      "image",
+      "container"
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إزاي أكتب Dockerfile بسيط يحدد base image وأمر التشغيل؟",
+    "expected_terms": [
+      "FROM",
+      "CMD"
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه وظيفة Docker volume؟",
+    "expected_terms": [
+      "volume",
+      "persistent"
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه الأمر أو الطريقة الأساسية لتشغيل تطبيق باستخدام Docker Compose؟",
+    "expected_terms": [
+      "compose",
+      "services"
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه الفرق بين bind mount و named volume؟",
+    "expected_terms": [
+      "host",
+      "volume"
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه معنى multi-stage build في Docker؟",
+    "expected_terms": [
+      "stage",
+      "build"
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إزاي Docker بيستخدم network عشان الحاويات تتواصل؟",
+    "expected_terms": [
+      "network",
+      "containers"
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه فايدة تعليمات COPY و WORKDIR في Dockerfile؟",
+    "expected_terms": [
+      "COPY",
+      "WORKDIR"
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "distributed",
+    "expected_status": "answered",
+    "question": "لو عايز بيانات قاعدة البيانات تفضل موجودة بعد حذف الـ container أستخدم إيه وليه؟",
+    "expected_terms": [
+      "volume",
+      "container"
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "distributed",
+    "expected_status": "answered",
+    "question": "إزاي أستفيد من multi-stage build عشان أقلل حجم image النهائي؟",
+    "expected_terms": [
+      "build stage",
+      "final image"
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "distributed",
+    "expected_status": "answered",
+    "question": "لو عندي كود على الجهاز وعايز أشوف تعديلاته جوه container مباشرة أستخدم أنهي نوع mount؟",
+    "expected_terms": [
+      "bind mount",
+      "host"
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "distributed",
+    "expected_status": "answered",
+    "question": "إيه اللي بيخلّي خدمات Compose تقدر تتواصل مع بعض من غير ما أكتب IP ثابت لكل خدمة؟",
+    "expected_terms": [
+      "service name",
+      "network"
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "ambiguous",
+    "expected_status": "not_found",
+    "question": "Docker عندي بطيء جدًا، أعمل إيه عشان أسرّعه؟",
+    "expected_terms": []
+  },
+  {
+    "id": "Q14",
+    "category": "ambiguous",
+    "expected_status": "not_found",
+    "question": "الـ container مش شغال، المشكلة فين؟",
+    "expected_terms": []
+  },
+  {
+    "id": "Q15",
+    "category": "ambiguous",
+    "expected_status": "not_found",
+    "question": "عايز أأمّن Docker عندي، أبدأ منين؟",
+    "expected_terms": []
+  },
+  {
+    "id": "Q16",
+    "category": "ambiguous",
+    "expected_status": "not_found",
+    "question": "إيه أفضل إعدادات Docker للإنتاج؟",
+    "expected_terms": []
+  },
+  {
+    "id": "Q17",
+    "category": "unanswerable",
+    "expected_status": "not_found",
+    "question": "إيه رقم الدعم الفني الرسمي لشركة Docker في مصر؟",
+    "expected_terms": []
+  },
+  {
+    "id": "Q18",
+    "category": "unanswerable",
+    "expected_status": "not_found",
+    "question": "هل Docker بيضمن إن التطبيق يحقق 99.999% availability؟",
+    "expected_terms": []
+  },
+  {
+    "id": "Q19",
+    "category": "unanswerable",
+    "expected_status": "not_found",
+    "question": "إيه تكلفة اشتراك Docker Business الحالية بالجنيه المصري؟",
+    "expected_terms": []
+  },
+  {
+    "id": "Q20",
+    "category": "unanswerable",
+    "expected_status": "not_found",
+    "question": "إيه عنوان مركز صيانة Docker المعتمد في الإسكندرية؟",
+    "expected_terms": []
+  }
+]
