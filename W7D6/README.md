@@ -47,7 +47,7 @@ flowchart TD
    OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen2.5:3b
    uvicorn app:app --host 0.0.0.0 --port 8000
    ```
-4. استورد `n8n_workflow.json` في n8n، وبعد تشغيل الـ API شغّل التقييم:
+4. شغّل n8n على Fedora باستخدام Podman، استورد `n8n_workflow.json` وفعّل الـ Workflow، وبعدها شغّل التقييم:
    ```bash
    python evaluate.py
    ```
