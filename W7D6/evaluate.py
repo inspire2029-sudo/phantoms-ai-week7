@@ -57,6 +57,8 @@ def run() -> int:
                     "id": case["id"],
                     "category": case["category"],
                     "expected_status": expected,
+                    "reference_answer": case["reference_answer"],
+                    "expected_terms": "; ".join(case["expected_terms"]),
                     "actual_status": actual,
                     "decision_correct": correct_decision,
                     "answer_term_coverage": answer_score,
@@ -69,6 +71,8 @@ def run() -> int:
                 rows.append({
                     "variant": variant, "id": case["id"], "category": case["category"],
                     "expected_status": case["expected_status"], "actual_status": "error",
+                    "reference_answer": case["reference_answer"],
+                    "expected_terms": "; ".join(case["expected_terms"]),
                     "decision_correct": False, "answer_term_coverage": None,
                     "latency_seconds": None, "answer": "", "sources": "[]",
                     "error": type(exc).__name__,
