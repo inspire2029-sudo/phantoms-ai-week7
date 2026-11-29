@@ -95,7 +95,8 @@ def run() -> int:
             "total": n,
             "decision_accuracy": correct / n if n else 0,
             "answerable_recall": answered_correctly / len(answerable) if answerable else 0,
-            "correct_abstention_rate": abstained_correctly / len(unanswerable) if unanswerable else 0,\n            "false_answer_rate": sum(r["actual_status"] == "answered" for r in unanswerable) / len(unanswerable) if unanswerable else 0,
+            "correct_abstention_rate": abstained_correctly / len(unanswerable) if unanswerable else 0,
+            "false_answer_rate": sum(r["actual_status"] == "answered" for r in unanswerable) / len(unanswerable) if unanswerable else 0,
             "mean_answer_term_coverage": statistics.mean(coverage) if coverage else None,
             "mean_latency_seconds": statistics.mean(latencies) if latencies else None,
         }
