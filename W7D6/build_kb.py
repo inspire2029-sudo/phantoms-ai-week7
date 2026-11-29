@@ -13,15 +13,16 @@ KB = ROOT / "knowledge_base"
 MANIFEST = KB / "manifest.json"
 PAGES = {
     "01_get_started": "https://docs.docker.com/get-started/",
-    "02_containers": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
-    "03_images": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/",
-    "04_build_images": "https://docs.docker.com/get-started/docker-concepts/building-images/",
-    "05_dockerfile": "https://docs.docker.com/reference/dockerfile/",
-    "06_multistage": "https://docs.docker.com/build/building/multi-stage/",
+    "02_docker_overview": "https://docs.docker.com/get-started/docker-overview/",
+    "03_container_tutorial": "https://docs.docker.com/learn/content/run-your-first-container/",
+    "04_dockerfile_tutorial": "https://docs.docker.com/learn/content/write-your-first-dockerfile/",
+    "05_dockerfile_reference": "https://docs.docker.com/reference/dockerfile/",
+    "06_multistage_builds": "https://docs.docker.com/build/building/multi-stage/",
     "07_volumes": "https://docs.docker.com/engine/storage/volumes/",
     "08_bind_mounts": "https://docs.docker.com/engine/storage/bind-mounts/",
     "09_networking": "https://docs.docker.com/engine/network/",
     "10_compose": "https://docs.docker.com/compose/",
+    "11_compose_quickstart": "https://docs.docker.com/compose/gettingstarted/",
 }
 HEADERS = {"User-Agent": "PHANTOMS-W7D6-KnowledgeBase/1.0 (educational project)"}
 
