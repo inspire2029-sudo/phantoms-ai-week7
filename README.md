@@ -25,7 +25,7 @@ This repository contains the Week 7 vector database, chunking benchmark, and gro
 
 ## Source document
 
-Use the same 53-page source report for all four days:
+Use the same 53-page source report for all Week 7 stages:
 
 `SGDS_SWARM_Engineering_Report_Civil_Edition(4) (1).pdf`
 
@@ -55,6 +55,13 @@ W7D3 reuses the existing W7D2 Chroma collection. It does not silently rebuild a 
 - [W7D4 debugging guide and fault-injection experiments](W7D4/README.md)
 - [W7D4 debugging runner](W7D4/W7D4_RAG_Debugging.py)
 - [Unmodified W7D3 baseline copy](W7D4/W7D3_RAG_Pipeline_BASELINE.py)
+
+### Day 5 — Arabic RAG reliability evaluation
+
+- [W7D5 evaluation guide and reproduction steps](W7D5/README.md)
+- [W7D5 final evaluation report](W7D5/FINAL_EVALUATION_REPORT.md)
+
+W7D5 compares Dense, BM25, and Reciprocal Rank Fusion retrieval strategies, then evaluates generated answers separately from retrieval coverage. It includes human assessment criteria, latency measurements, and document-absence checks for Q9–Q10.
 
 ## Setup
 
