@@ -21,7 +21,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://host.docker.internal:8000/api/v1/answer",
+        "url": "http://host.containers.internal:8000/api/v1/answer",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ { ticket_id: $json.body.ticket_id || '', question: $json.body.question, customer_id: $json.body.customer_id || '' } }}",
@@ -124,7 +124,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://host.docker.internal:8000/api/v1/escalations",
+        "url": "http://host.containers.internal:8000/api/v1/escalations",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ { ticket_id: $('Receive Ticket').item.json.body.ticket_id || 'unknown', question: $('Receive Ticket').item.json.body.question || 'Question unavailable', reason: $json.reason || 'The Knowledge Base did not provide sufficient evidence.', sources: $json.sources || [] } }}",
@@ -179,7 +179,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://host.docker.internal:8000/api/v1/escalations",
+        "url": "http://host.containers.internal:8000/api/v1/escalations",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ { ticket_id: $('Receive Ticket').item.json.body.ticket_id || 'unknown', question: $('Receive Ticket').item.json.body.question || 'Question unavailable', reason: 'RAG API or language model unavailable; manual review required.', sources: [] } }}",
