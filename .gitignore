@@ -7,7 +7,19 @@ W7D3/results/
 results/
 data/*.pdf
 *.log
+*.tmp
 .DS_Store
 
-# W7D4 generated experimental indexes
+# Generated W7D4 experimental indexes
 W7D4/indexes/
+
+# Generated W7D5 experiment outputs
+W7D5/topk_experiment_results/
+W7D5/hybrid_experiment_results/
+W7D5/final_evaluation/evaluation_report.md
+W7D5/experiment_results/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
