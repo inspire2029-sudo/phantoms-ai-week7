@@ -81,6 +81,17 @@ The evaluation also includes two questions designed to test abstention when requ
 
 The source PDF, local Chroma database, and generated run artifacts remain local and are not committed. See the Day 5 report for limitations, reproducibility requirements, and interpretation.
 
+### Day 6 — Docker Support RAG and Human Escalation
+
+- [W7D6 project guide](W7D6/README.md)
+- [FastAPI RAG application](W7D6/app.py)
+- [n8n workflow export](W7D6/n8n_workflow.json)
+- [20-question Golden Dataset](W7D6/golden_dataset.json)
+- [Evaluation runner](W7D6/evaluate.py)
+- [Timed demo script](W7D6/DEMO_SCRIPT.md)
+
+W7D6 uses eleven public Docker documentation pages, a local Chroma index, FastEmbed embeddings, and Ollama generation. The API returns `answered` only when the model identifies supporting source references; otherwise the ticket is escalated. The evaluation compares Top-3 with Top-5. Numeric results remain pending until the local evaluation script is run; no benchmark values are hardcoded.
+
 ## Setup
 
 ```bash

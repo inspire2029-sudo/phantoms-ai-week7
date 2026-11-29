@@ -1,0 +1,198 @@
+[
+  {
+    "id": "Q01",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه الفرق بين Docker image و Docker container؟",
+    "expected_terms": [
+      "image",
+      "container"
+    ],
+    "reference_answer": "الـ image قالب ثابت بيحتوي ملفات التطبيق واعتمادياته أما الـ container فهو نسخة تشغيل من الـ image وليه حالة تشغيل وطبقة كتابة خاصة به"
+  },
+  {
+    "id": "Q02",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إزاي أكتب Dockerfile بسيط يحدد base image وأمر التشغيل؟",
+    "expected_terms": [
+      "FROM",
+      "CMD"
+    ],
+    "reference_answer": "أبدأ Dockerfile بتعليمة FROM لاختيار base image وأستخدم CMD لتحديد الأمر الافتراضي اللي بيتنفذ عند تشغيل الـ container"
+  },
+  {
+    "id": "Q03",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه وظيفة Docker volume؟",
+    "expected_terms": [
+      "volume",
+      "persistent"
+    ],
+    "reference_answer": "الـ volume وسيلة تخزين Docker بيديرها وبتحافظ على البيانات خارج دورة حياة الـ container"
+  },
+  {
+    "id": "Q04",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه الأمر أو الطريقة الأساسية لتشغيل تطبيق باستخدام Docker Compose؟",
+    "expected_terms": [
+      "compose",
+      "services"
+    ],
+    "reference_answer": "Docker Compose بيعرّف الخدمات في ملف compose.yaml وبيشغل التطبيق متعدد الخدمات باستخدام docker compose up"
+  },
+  {
+    "id": "Q05",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه الفرق بين bind mount و named volume؟",
+    "expected_terms": [
+      "host",
+      "volume"
+    ],
+    "reference_answer": "الـ bind mount بيربط مسار من جهاز الـ host داخل الـ container أما الـ volume فمكان التخزين وإدارته بيكونوا تحت إدارة Docker"
+  },
+  {
+    "id": "Q06",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه معنى multi-stage build في Docker؟",
+    "expected_terms": [
+      "stage",
+      "build"
+    ],
+    "reference_answer": "الـ multi-stage build بيستخدم أكتر من FROM وبيسمح بنقل نواتج مرحلة البناء للمرحلة النهائية من غير تضمين أدوات البناء غير المطلوبة"
+  },
+  {
+    "id": "Q07",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إزاي Docker بيستخدم network عشان الحاويات تتواصل؟",
+    "expected_terms": [
+      "network",
+      "containers"
+    ],
+    "reference_answer": "Docker networks بتوصل الـ containers ببعض وبالخدمات الخارجية وكل container بيكون له network interface وعنوان ومسار اتصال"
+  },
+  {
+    "id": "Q08",
+    "category": "direct",
+    "expected_status": "answered",
+    "question": "إيه فايدة تعليمات COPY و WORKDIR في Dockerfile؟",
+    "expected_terms": [
+      "COPY",
+      "WORKDIR"
+    ],
+    "reference_answer": "COPY بينقل ملفات من build context إلى مسار داخل image وWORKDIR بيحدد مجلد العمل للتعليمات اللي بعده"
+  },
+  {
+    "id": "Q09",
+    "category": "distributed",
+    "expected_status": "answered",
+    "question": "لو عايز بيانات قاعدة البيانات تفضل موجودة بعد حذف الـ container أستخدم إيه وليه؟",
+    "expected_terms": [
+      "volume",
+      "container"
+    ],
+    "reference_answer": "أستخدم named volume لأن بياناته بتعيش خارج دورة حياة الـ container وبتفضل موجودة بعد حذفه"
+  },
+  {
+    "id": "Q10",
+    "category": "distributed",
+    "expected_status": "answered",
+    "question": "إزاي أستفيد من multi-stage build عشان أقلل حجم image النهائي؟",
+    "expected_terms": [
+      "build stage",
+      "final image"
+    ],
+    "reference_answer": "أفصل build stage عن final stage وأنقل الناتج المطلوب فقط باستخدام COPY --from عشان أستبعد أدوات البناء من image النهائية"
+  },
+  {
+    "id": "Q11",
+    "category": "distributed",
+    "expected_status": "answered",
+    "question": "لو عندي كود على الجهاز وعايز أشوف تعديلاته جوه container مباشرة أستخدم أنهي نوع mount؟",
+    "expected_terms": [
+      "bind mount",
+      "host"
+    ],
+    "reference_answer": "أستخدم bind mount لأنه بيربط مجلد من الـ host مباشرة بمجلد داخل الـ container وبيظهر تعديل الملفات للطرفين"
+  },
+  {
+    "id": "Q12",
+    "category": "distributed",
+    "expected_status": "answered",
+    "question": "إيه اللي بيخلّي خدمات Compose تقدر تتواصل مع بعض من غير ما أكتب IP ثابت لكل خدمة؟",
+    "expected_terms": [
+      "service name",
+      "network"
+    ],
+    "reference_answer": "Compose بيجهز شبكة افتراضية للخدمات وبيسمح لها بالتواصل باستخدام أسماء الخدمات بدل تثبيت IP يدوي"
+  },
+  {
+    "id": "Q13",
+    "category": "ambiguous",
+    "expected_status": "not_found",
+    "question": "Docker عندي بطيء جدًا، أعمل إيه عشان أسرّعه؟",
+    "expected_terms": [],
+    "reference_answer": "المستندات المختارة لا تحدد سبب البطء أو إعدادًا عامًا مناسبًا؛ يلزم معلومات عن النظام والـ workload والقياسات قبل التشخيص"
+  },
+  {
+    "id": "Q14",
+    "category": "ambiguous",
+    "expected_status": "not_found",
+    "question": "الـ container مش شغال، المشكلة فين؟",
+    "expected_terms": [],
+    "reference_answer": "السؤال لا يذكر حالة الـ container أو logs أو exit code أو الأمر المستخدم؛ الأدلة الحالية لا تكفي لتحديد السبب"
+  },
+  {
+    "id": "Q15",
+    "category": "ambiguous",
+    "expected_status": "not_found",
+    "question": "عايز أأمّن Docker عندي، أبدأ منين؟",
+    "expected_terms": [],
+    "reference_answer": "المستندات المختارة لا تقدم مراجعة أمنية شاملة أو إعدادًا واحدًا يصلح لكل البيئات؛ يلزم تحديد بيئة التشغيل والتهديدات"
+  },
+  {
+    "id": "Q16",
+    "category": "ambiguous",
+    "expected_status": "not_found",
+    "question": "إيه أفضل إعدادات Docker للإنتاج؟",
+    "expected_terms": [],
+    "reference_answer": "لا يوجد إعداد إنتاج موحد في قاعدة المعرفة؛ القرار يعتمد على التطبيق والبنية ومتطلبات الأمان والتوافر"
+  },
+  {
+    "id": "Q17",
+    "category": "unanswerable",
+    "expected_status": "not_found",
+    "question": "إيه رقم الدعم الفني الرسمي لشركة Docker في مصر؟",
+    "expected_terms": [],
+    "reference_answer": "قاعدة المعرفة لا تحتوي رقم دعم رسمي خاص بمصر"
+  },
+  {
+    "id": "Q18",
+    "category": "unanswerable",
+    "expected_status": "not_found",
+    "question": "هل Docker بيضمن إن التطبيق يحقق 99.999% availability؟",
+    "expected_terms": [],
+    "reference_answer": "قاعدة المعرفة لا تقدم ضمان توافر بنسبة 99.999% من Docker"
+  },
+  {
+    "id": "Q19",
+    "category": "unanswerable",
+    "expected_status": "not_found",
+    "question": "إيه تكلفة اشتراك Docker Business الحالية بالجنيه المصري؟",
+    "expected_terms": [],
+    "reference_answer": "قاعدة المعرفة لا تحتوي سعر اشتراك Docker Business الحالي بالجنيه المصري"
+  },
+  {
+    "id": "Q20",
+    "category": "unanswerable",
+    "expected_status": "not_found",
+    "question": "إيه عنوان مركز صيانة Docker المعتمد في الإسكندرية؟",
+    "expected_terms": [],
+    "reference_answer": "قاعدة المعرفة لا تحتوي عنوان مركز صيانة Docker معتمد في الإسكندرية"
+  }
+]

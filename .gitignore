@@ -23,3 +23,12 @@ W7D5/experiment_results/
 .env
 .env.*
 !.env.example
+
+# Generated W7D6 support RAG data
+W7D6/.venv/
+W7D6/__pycache__/
+W7D6/knowledge_base/*.md
+W7D6/knowledge_base/manifest.json
+W7D6/chroma_db/
+W7D6/data/
+W7D6/results/

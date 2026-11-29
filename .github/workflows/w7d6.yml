@@ -1,0 +1,29 @@
+name: W7D6 delivery checks
+
+on:
+  push:
+    paths:
+      - "W7D6/**"
+      - ".github/workflows/w7d6.yml"
+  pull_request:
+    paths:
+      - "W7D6/**"
+      - ".github/workflows/w7d6.yml"
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python files
+        run: python -m compileall -q W7D6
+      - name: Validate JSON contracts
+        run: |
+          python -m json.tool W7D6/golden_dataset.json > /dev/null
+          python -m json.tool W7D6/n8n_workflow.json > /dev/null
+      - name: Run delivery contract tests
+        working-directory: W7D6
+        run: python -m unittest discover -s tests -v
