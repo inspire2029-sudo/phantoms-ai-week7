@@ -7,7 +7,7 @@ from pathlib import Path
 import chromadb
 from fastembed import TextEmbedding
 
-ROOT = Path(__file__).resolve().parent
+load_dotenv()\n\nROOT = Path(__file__).resolve().parent
 KB = ROOT / 'knowledge_base'
 DB = Path(os.getenv('CHROMA_PATH', str(ROOT / 'chroma_db')))
 COLLECTION = os.getenv('CHROMA_COLLECTION', 'docker_support')
@@ -41,7 +41,7 @@ def main() -> int:
                 start += 950
     for offset in range(0, len(docs), 64):
         batch = docs[offset:offset + 64]
-        vectors = [v.tolist() for v in model.embed(['passage: ' + d for d in batch])]
+        vectors = [v.tolist() for v in model.embed(batch)]
         col.upsert(ids=ids[offset:offset + 64], documents=batch, metadatas=metas[offset:offset + 64], embeddings=vectors)
     print(f'[INDEX] {col.count()} chunks from {len(files)} official documentation pages.')
     return 0
