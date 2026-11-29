@@ -140,7 +140,7 @@
         790,
         300
       ],
-      "onError": "continueRegularOutput"
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -196,6 +196,23 @@
         520
       ],
       "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'escalation_logging_failed', message: 'مش قادرين نسجل طلبك للتحويل دلوقتي بسبب عطل مؤقت. من فضلك حاول تاني بعد شوية أو تواصل مع فريق الدعم مباشرة.' } }}",
+        "options": {
+          "responseCode": 503
+        }
+      },
+      "id": "a9999999-9999-4999-8999-999999999999",
+      "name": "Escalation Log Failure",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1080,
+        420
+      ]
     }
   ],
   "connections": {
@@ -258,6 +275,13 @@
         [
           {
             "node": "Confirm Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Escalation Log Failure",
             "type": "main",
             "index": 0
           }
