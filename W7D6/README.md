@@ -138,5 +138,5 @@ W7D6/
 ├── knowledge_base/       # generated official-doc snapshots
 ├── chroma_db/            # generated vector index
 ├── data/                 # local escalation log
-└── results/              # generated evaluation output
+├── tests/                # delivery contract tests\n└── results/              # generated evaluation output
 ```
