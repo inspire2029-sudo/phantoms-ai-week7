@@ -56,6 +56,31 @@ W7D3 reuses the existing W7D2 Chroma collection. It does not silently rebuild a 
 - [W7D4 debugging runner](W7D4/W7D4_RAG_Debugging.py)
 - [Unmodified W7D3 baseline copy](W7D4/W7D3_RAG_Pipeline_BASELINE.py)
 
+
+
+### Day 5 — Arabic RAG reliability evaluation
+
+- [Final evaluation report and methodology](W7D5/README.md)
+- [Evaluation runner](W7D5/W7D5_Final_Arabic_RAG_Evaluation.py)
+
+Day 5 evaluates retrieval, generation, and human-reviewed answer quality separately. It compares Dense, BM25, and Reciprocal Rank Fusion (RRF) retrieval configurations against 78 manually defined reference evidence items across ten Arabic questions.
+
+The recorded retrieval results are:
+
+| Configuration | Evidence coverage |
+|---|---:|
+| Dense Top 5 | 46 / 78 (58.97%) |
+| BM25 Top 5 | 61 / 78 (78.21%) |
+| Balanced RRF, K=10, Top 5 | 62 / 78 (79.49%) |
+| Balanced RRF, K=60, Top 5 | 53 / 78 (67.95%) |
+| BM25-heavy RRF, K=60, Top 5 | 55 / 78 (70.51%) |
+
+The one-item difference between BM25 and Balanced RRF K=10 is not sufficient to establish a universally superior retriever. Generation latency and human review are evaluated independently from retrieval coverage.
+
+The evaluation also includes two questions designed to test abstention when requested measurements are absent from the source report. The report distinguishes the 30 generation attempts from the 11 detailed interactive human-review records saved in the current evidence file.
+
+The source PDF, local Chroma database, and generated run artifacts remain local and are not committed. See the Day 5 report for limitations, reproducibility requirements, and interpretation.
+
 ## Setup
 
 ```bash
