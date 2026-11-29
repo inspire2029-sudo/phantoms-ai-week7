@@ -28,7 +28,7 @@ def main() -> int:
     for path in files:
         content = path.read_text(encoding='utf-8')
         url = next((line[7:].strip() for line in content.splitlines() if line.startswith('Source: ')), '')
-        paragraphs = [p.strip() for p in re.split(r'\\n\\s*\\n', content) if len(p.strip()) > 80]
+        paragraphs = [p.strip() for p in re.split(r'\n\s*\n', content) if len(p.strip()) > 80]
         for p_index, paragraph in enumerate(paragraphs):
             start = 0
             while start < len(paragraph):
