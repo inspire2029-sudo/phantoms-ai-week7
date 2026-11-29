@@ -20,6 +20,10 @@ class DeliveryContractTests(unittest.TestCase):
             "ambiguous": 4,
             "unanswerable": 4,
         })
+        for case in cases:
+            expected = "answered" if case["category"] in {"direct", "distributed"} else "not_found"
+            self.assertEqual(case["expected_status"], expected, case["id"])
+            self.assertTrue(case["reference_answer"], case["id"])
 
     def test_workflow_contains_required_routes(self) -> None:
         workflow = json.loads((ROOT / "n8n_workflow.json").read_text(encoding="utf-8"))
