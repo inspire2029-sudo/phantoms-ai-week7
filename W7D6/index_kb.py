@@ -5,9 +5,12 @@ import re
 from pathlib import Path
 
 import chromadb
+from dotenv import load_dotenv
 from fastembed import TextEmbedding
 
-load_dotenv()\n\nROOT = Path(__file__).resolve().parent
+load_dotenv()
+
+ROOT = Path(__file__).resolve().parent
 KB = ROOT / 'knowledge_base'
 DB = Path(os.getenv('CHROMA_PATH', str(ROOT / 'chroma_db')))
 COLLECTION = os.getenv('CHROMA_COLLECTION', 'docker_support')
