@@ -1,7 +1,11 @@
-# Source PDF
+# ملف المستند الأصلي
 
-Place the original 53-page source PDF here as `source_document.pdf`:
+بحط هنا نسخة التقرير الأصلي باسم `source_document.pdf`
 
-`data/source_document.pdf`
+المسار المطلوب هو `data/source_document.pdf`
 
-The benchmark extracts text page-by-page and records the 1-based PDF page number in Chroma metadata. Do not replace it with a different document without updating the question evidence pages in `W7D1_Vector_DB.py`.
+المشروع بيعتمد على نفس المستند المكون من 53 صفحة في مراحل الأسبوع السابع عشان أقدر أقارن النتائج على نفس المصدر
+
+مش برفع ملف PDF الأصلي على GitHub لأنه ملف مصدر كبير ومش جزء من ملفات الكود والتوثيق المطلوبة
+
+لو استبدلت المستند لازم أراجع أرقام الصفحات والأدلة المرجعية والأسئلة المرتبطة بيه قبل ما أعتمد أي نتائج قديمة
