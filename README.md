@@ -98,22 +98,3 @@ For Fedora, follow the detailed Ollama and execution instructions in [W7D3/READM
 - The `evidence/` directory is reserved for terminal screenshots documenting successful command execution. W7D4 logs and experimental indexes are generated locally and excluded from Git.
 
 See each day’s document for methodology, configuration, evaluation criteria, and known limitations.
-
-### Day 6 — تحويل RAG لتطبيق قابل للاستخدام
-
-- [W7D6 — توثيق التطبيق والتشغيل](W7D6/README.md)
-- [ملف التسليم الموحّد](W7D6/W7D6_Submission.md)
-- [FastAPI Backend](W7D6/app.py)
-- [واجهة المستخدم](W7D6/static/index.html)
-- [فصل الـ Indexing](W7D6/indexing.py)
-
-التطبيق بيستخدم FastAPI لواجهة الـ API وواجهة عربية بسيطة للسؤال وعرض الإجابة والمصادر. بيعيد استخدام قاعدة W7D2 الموجودة بالفعل، وبيفصل تجهيز الـ Indexing عن تشغيل الأسئلة. حالات السؤال الفاضي وعدم وجود دليل وتعطل النموذج ليها استجابات واضحة.
-
-**تشغيل التطبيق في أربع خطوات:**
-
-1. إنشاء البيئة وتثبيت المتطلبات ونسخ W7D6/.env.example إلى .env.
-2. تشغيل python W7D6/indexing.py للتحقق من قاعدة البيانات أو تجهيزها مرة واحدة.
-3. تشغيل Ollama ثم uvicorn W7D6.app:app --host 127.0.0.1 --port 8000.
-4. فتح http://127.0.0.1:8000 في المتصفح.
-
-صورة الواجهة بعد التشغيل: evidence/W7D6_interface.png.
