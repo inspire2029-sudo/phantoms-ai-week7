@@ -808,7 +808,7 @@ if __name__ == "__main__":
 # Local Ollama endpoint
 OLLAMA_URL=http://127.0.0.1:11435/api/chat
 OLLAMA_MODEL=qwen2.5:3b
-OLLAMA_TIMEOUT=180
+OLLAMA_TIMEOUT=600
 
 # Existing W7D2 Chroma collection
 CHROMA_PATH=chroma_db/w7d2_chunking
