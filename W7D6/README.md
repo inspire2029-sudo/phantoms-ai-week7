@@ -151,3 +151,9 @@ pytest -q W7D6/tests
 ```
 
 الاختبارات بتراجع السؤال الفاضي وعدم وجود أجزاء مناسبة وظهور المصادر مع الإجابة وتعطل Ollama وتأخر النموذج
+
+## المراجع الرسمية
+
+- [FastAPI Tutorial](https://fastapi.tiangolo.com/tutorial/) — شرح بناء الـ API والـ Endpoints والتحقق من البيانات
+- [Chroma Documentation](https://docs.trychroma.com/) — توثيق قاعدة البيانات والاسترجاع
+- [Ollama API Documentation](https://github.com/ollama/ollama/blob/main/docs/api.md) — توثيق إرسال طلبات النموذج المحلي
