@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>مساعد المستندات | Phantoms AI</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0b1220;
+      --panel: #121d2e;
+      --panel-soft: #17253a;
+      --line: #26364d;
+      --text: #edf3fb;
+      --muted: #9aabc0;
+      --accent: #8bb7ff;
+      --accent-strong: #4e8ee8;
+      --success: #70d6a0;
+      --warning: #f4c875;
+      --danger: #ff9b9b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(78,142,232,.13), transparent 34rem),
+        var(--page);
+      color: var(--text);
+      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.8;
+    }
+    .shell { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0 56px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 54px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border: 1px solid #45658d; border-radius: 14px;
+      background: linear-gradient(145deg, #263f60, #15253a);
+      color: #c7ddff; font-weight: 800; letter-spacing: -1px;
+    }
+    .brand-name { font-weight: 750; font-size: 15px; }
+    .brand-sub { color: var(--muted); font-size: 12px; margin-top: -3px; }
+    .local-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px;
+      border: 1px solid var(--line); border-radius: 999px; color: #c4d5e9;
+      background: rgba(18,29,46,.7); font-size: 12px;
+    }
+    .local-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+    .intro { text-align: center; margin-bottom: 30px; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .4px; }
+    h1 { font-size: clamp(27px, 5vw, 42px); line-height: 1.35; margin: 9px 0 10px; letter-spacing: -.7px; }
+    .lead { color: var(--muted); max-width: 590px; margin: 0 auto; font-size: 15px; }
+    .workspace {
+      padding: 24px; border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(160deg, rgba(23,37,58,.96), rgba(18,29,46,.98));
+      box-shadow: 0 24px 70px rgba(0,0,0,.24);
+    }
+    .field-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    textarea {
+      width: 100%; min-height: 132px; resize: vertical; border: 1px solid #354963;
+      border-radius: 14px; padding: 15px 16px; background: #0e1827; color: var(--text);
+      font: inherit; font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    textarea:focus { border-color: var(--accent-strong); box-shadow: 0 0 0 3px rgba(78,142,232,.13); }
+    textarea::placeholder { color: #73859c; }
+    .controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
+    .hint { color: var(--muted); font-size: 12px; }
+    button {
+      border: 0; border-radius: 12px; padding: 11px 22px; min-width: 142px;
+      background: linear-gradient(135deg, #8bb7ff, #5c97eb); color: #091629;
+      font: inherit; font-weight: 800; cursor: pointer; transition: transform .15s, opacity .15s;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:disabled { opacity: .55; cursor: wait; transform: none; }
+    .suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .suggestion {
+      min-width: 0; padding: 7px 11px; border: 1px solid var(--line);
+      background: rgba(11,18,32,.45); color: #b9c9dc; border-radius: 999px;
+      font-size: 12px; font-weight: 500;
+    }
+    .suggestion:hover { border-color: #587ca8; color: white; }
+    .result { display: none; margin-top: 22px; }
+    .result.visible { display: block; }
+    .result-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .result-title { font-size: 14px; font-weight: 800; }
+    .status { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .status.answered { background: rgba(112,214,160,.12); color: var(--success); }
+    .status.not_found { background: rgba(244,200,117,.12); color: var(--warning); }
+    .answer-card { border: 1px solid var(--line); border-radius: 15px; padding: 19px; background: rgba(11,18,32,.56); }
+    .answer-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+    .sources { margin-top: 17px; }
+    .sources h2 { font-size: 13px; margin: 0 0 9px; }
+    .source-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .source-item {
+      display: flex; align-items: center; gap: 8px; padding: 8px 11px;
+      border: 1px solid var(--line); border-radius: 11px; background: var(--panel-soft);
+      color: #c7d8eb; font-size: 12px;
+    }
+    .source-file { max-width: 290px; overflow-wrap: anywhere; }
+    .source-page { color: var(--accent); font-weight: 800; white-space: nowrap; }
+    .empty-sources { color: var(--muted); font-size: 12px; }
+    .error {
+      display: none; margin-top: 15px; padding: 11px 13px; border-radius: 11px;
+      border: 1px solid rgba(255,155,155,.25); background: rgba(255,155,155,.08);
+      color: var(--danger); font-size: 13px;
+    }
+    .error.visible { display: block; }
+    .footer { text-align: center; color: #70839b; font-size: 11px; margin-top: 24px; }
+    @media (max-width: 600px) {
+      .shell { padding-top: 25px; }
+      .topbar { margin-bottom: 40px; }
+      .workspace { padding: 17px; border-radius: 17px; }
+      .controls { align-items: stretch; flex-direction: column; }
+      button { width: 100%; }
+      .hint { text-align: center; }
+      .source-file { max-width: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">PA</div>
+        <div>
+          <div class="brand-name">PHANTOMS AI</div>
+          <div class="brand-sub">مساعد المستندات</div>
+        </div>
+      </div>
+      <div class="local-pill">تشغيل محلي</div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">اسأل المستند مباشرة</div>
+      <h1>خلّي المعلومة توصلك من مصدرها</h1>
+      <p class="lead">اكتب سؤالك وهراجع محتوى المستند وأعرضلك الإجابة ومعاها الصفحات اللي اعتمدت عليها</p>
+    </section>
+
+    <section class="workspace" aria-label="منطقة السؤال والإجابة">
+      <form id="ask-form">
+        <label class="field-label" for="question">سؤالك عن المستند</label>
+        <textarea id="question" name="question" maxlength="2000" placeholder="اكتب سؤالك هنا..." required></textarea>
+        <div class="controls">
+          <span class="hint">الإجابة بتعتمد على محتوى المستند المتاح بس</span>
+          <button id="submit-button" type="submit">ابحث في المستند</button>
+        </div>
+      </form>
+
+      <div class="suggestions" aria-label="أسئلة مقترحة">
+        <button class="suggestion" type="button" data-question="ما الطبقات الوظيفية العشر للمنظومة؟">طبقات المنظومة</button>
+        <button class="suggestion" type="button" data-question="إزاي النظام بيتعامل مع فقدان اتصال الشبكة؟">فقدان الاتصال</button>
+        <button class="suggestion" type="button" data-question="إيه المقاييس اللي لازم تتقاس بجانب mAP؟">مقاييس الأداء</button>
+      </div>
+
+      <div id="error" class="error" role="alert"></div>
+
+      <section id="result" class="result" aria-live="polite">
+        <div class="result-head">
+          <div class="result-title">نتيجة البحث</div>
+          <span id="status" class="status"></span>
+        </div>
+        <div class="answer-card">
+          <div id="answer" class="answer-text"></div>
+          <div class="sources">
+            <h2>المصادر اللي اعتمدت عليها الإجابة</h2>
+            <div id="source-list" class="source-list"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">Phantoms AI · إجابات مرتبطة بالمصدر مع عرض الصفحات</footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("ask-form");
+    const questionInput = document.getElementById("question");
+    const submitButton = document.getElementById("submit-button");
+    const result = document.getElementById("result");
+    const answerBox = document.getElementById("answer");
+    const statusBadge = document.getElementById("status");
+    const sourceList = document.getElementById("source-list");
+    const errorBox = document.getElementById("error");
+
+    document.querySelectorAll("[data-question]").forEach((button) => {
+      button.addEventListener("click", () => {
+        questionInput.value = button.dataset.question;
+        questionInput.focus();
+      });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const question = questionInput.value.trim();
+      errorBox.classList.remove("visible");
+      result.classList.remove("visible");
+
+      if (!question) {
+        showError("اكتب سؤالك الأول وبعدها اضغط على زر البحث");
+        questionInput.focus();
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "بدور في المستند...";
+      try {
+        const response = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question }),
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+          showError(data.detail || "حصلت مشكلة أثناء تنفيذ البحث حاول تاني");
+          return;
+        }
+
+        answerBox.textContent = data.answer;
+        statusBadge.textContent = data.status === "answered" ? "تم العثور على إجابة" : "مفيش دليل كفاية";
+        statusBadge.className = "status " + data.status;
+        sourceList.replaceChildren();
+
+        if (data.sources.length) {
+          data.sources.forEach((source) => {
+            const item = document.createElement("div");
+            item.className = "source-item";
+            const file = document.createElement("span");
+            file.className = "source-file";
+            file.textContent = source.file;
+            const page = document.createElement("span");
+            page.className = "source-page";
+            page.textContent = "صفحة " + source.page;
+            item.append(file, page);
+            sourceList.append(item);
+          });
+        } else {
+          const empty = document.createElement("span");
+          empty.className = "empty-sources";
+          empty.textContent = "مفيش صفحات مناسبة اتحدد منها مصدر للإجابة";
+          sourceList.append(empty);
+        }
+        result.classList.add("visible");
+      } catch (error) {
+        showError("مش قادر أوصل للتطبيق دلوقتي اتأكد إن السيرفر شغال وجرب تاني");
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "ابحث في المستند";
+      }
+    });
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.add("visible");
+    }
+  </script>
+</body>
+</html>
