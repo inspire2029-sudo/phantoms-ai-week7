@@ -24,5 +24,3 @@ W7D5/experiment_results/
 .env.*
 !.env.example
 
-# W7D6 application runtime files
-W7D6/__pycache__/
